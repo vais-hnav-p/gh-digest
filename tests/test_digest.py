@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from gh_inbox.digest import build_digest, render_text
+from gh_digest.digest import build_digest, render_text
 
 FIXTURE = Path(__file__).resolve().parent / "fixtures" / "notifications.json"
 NOW = datetime(2026, 12, 13, 23, 0, tzinfo=timezone.utc)
@@ -114,7 +114,7 @@ class RenderTests(unittest.TestCase):
         self.text = render_text(build_digest(load_fixture(), NOW))
 
     def test_summary_line(self):
-        self.assertEqual(self.text.splitlines()[0], "gh-inbox: 10 unread across 3 repos")
+        self.assertEqual(self.text.splitlines()[0], "gh-digest: 10 unread across 3 repos")
 
     def test_groups_and_short_ids_present(self):
         self.assertIn("acme/web-app  (4 unread)", self.text)
