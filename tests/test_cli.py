@@ -7,14 +7,14 @@ from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest import mock
 
-from gh_inbox.cli import main
-from gh_inbox.client import GitHubError, NetworkError
+from gh_digest.cli import main
+from gh_digest.client import GitHubError, NetworkError
 
 FIXTURE = str(Path(__file__).resolve().parent / "fixtures" / "notifications.json")
 
 
 class FakeClient:
-    """Stands in for gh_inbox.client.Client; records every call."""
+    """Stands in for gh_digest.client.Client; records every call."""
 
     def __init__(self, error=None, payload=None):
         self.calls = []
@@ -59,7 +59,7 @@ class DigestCommandTests(unittest.TestCase):
         code, out, err = run(["digest", "--fixture", FIXTURE])
         self.assertEqual(code, 0)
         self.assertEqual(err, "")
-        self.assertTrue(out.startswith("gh-inbox: 10 unread across 3 repos"))
+        self.assertTrue(out.startswith("gh-digest: 10 unread across 3 repos"))
 
     def test_fixture_digest_json(self):
         code, out, err = run(["digest", "--fixture", FIXTURE, "--json"])
@@ -71,7 +71,7 @@ class DigestCommandTests(unittest.TestCase):
     def test_json_output_is_parseable_and_text_free(self):
         code, out, _ = run(["digest", "--fixture", FIXTURE, "--json"])
         self.assertEqual(code, 0)
-        self.assertNotIn("gh-inbox:", out.splitlines()[0])
+        self.assertNotIn("gh-digest:", out.splitlines()[0])
         json.loads(out)
 
     def test_repo_flag_filters_json_digest(self):
@@ -124,7 +124,7 @@ class DigestCommandTests(unittest.TestCase):
 class ReadCommandTests(unittest.TestCase):
     def test_read_all_uses_put(self):
         fake = FakeClient()
-        with mock.patch("gh_inbox.cli.Client", return_value=fake):
+        with mock.patch("gh_digest.cli.Client", return_value=fake):
             code, out, err = run(["read", "--token", "t"])
         self.assertEqual(code, 0)
         self.assertEqual(err, "")
@@ -133,7 +133,7 @@ class ReadCommandTests(unittest.TestCase):
 
     def test_read_ids_uses_patch_per_thread(self):
         fake = FakeClient()
-        with mock.patch("gh_inbox.cli.Client", return_value=fake):
+        with mock.patch("gh_digest.cli.Client", return_value=fake):
             code, out, err = run(["read", "4188420123", "6302759922", "--token", "t"])
         self.assertEqual(code, 0)
         self.assertEqual(err, "")
@@ -148,7 +148,7 @@ class ReadCommandTests(unittest.TestCase):
 
     def test_dry_run_makes_no_writes(self):
         fake = FakeClient()
-        with mock.patch("gh_inbox.cli.Client", return_value=fake):
+        with mock.patch("gh_digest.cli.Client", return_value=fake):
             code, out, err = run(["read", "--dry-run", "4188420123"])
         self.assertEqual(code, 0)
         self.assertEqual(err, "")
@@ -158,7 +158,7 @@ class ReadCommandTests(unittest.TestCase):
     def test_dry_run_all_makes_no_writes_and_needs_no_token(self):
         fake = FakeClient()
         with mock.patch.dict(os.environ, {"GITHUB_TOKEN": ""}):
-            with mock.patch("gh_inbox.cli.Client", return_value=fake):
+            with mock.patch("gh_digest.cli.Client", return_value=fake):
                 code, out, _ = run(["read", "--dry-run"])
         self.assertEqual(code, 0)
         self.assertEqual(fake.calls, [])
@@ -167,7 +167,7 @@ class ReadCommandTests(unittest.TestCase):
     def test_read_without_token_is_exit_2(self):
         fake = FakeClient()
         with mock.patch.dict(os.environ, {"GITHUB_TOKEN": ""}):
-            with mock.patch("gh_inbox.cli.Client", return_value=fake):
+            with mock.patch("gh_digest.cli.Client", return_value=fake):
                 code, _, err = run(["read"])
         self.assertEqual(code, 2)
         self.assertIn("GITHUB_TOKEN is not set", err)
@@ -205,7 +205,7 @@ class OpenCommandTests(unittest.TestCase):
 class ErrorHandlingTests(unittest.TestCase):
     def test_401_is_exit_2_with_clear_message(self):
         fake = FakeClient(error=GitHubError(401, "Bad credentials"))
-        with mock.patch("gh_inbox.cli.Client", return_value=fake):
+        with mock.patch("gh_digest.cli.Client", return_value=fake):
             code, _, err = run(["digest", "--token", "bad"])
         self.assertEqual(code, 2)
         self.assertIn("invalid GITHUB_TOKEN", err)
@@ -213,7 +213,7 @@ class ErrorHandlingTests(unittest.TestCase):
 
     def test_network_failure_is_exit_2(self):
         fake = FakeClient(error=NetworkError("timed out"))
-        with mock.patch("gh_inbox.cli.Client", return_value=fake):
+        with mock.patch("gh_digest.cli.Client", return_value=fake):
             code, _, err = run(["digest", "--token", "t"])
         self.assertEqual(code, 2)
         self.assertIn("network failure", err)
@@ -221,7 +221,7 @@ class ErrorHandlingTests(unittest.TestCase):
 
     def test_other_api_error_is_exit_2(self):
         fake = FakeClient(error=GitHubError(500, "Server Error"))
-        with mock.patch("gh_inbox.cli.Client", return_value=fake):
+        with mock.patch("gh_digest.cli.Client", return_value=fake):
             code, _, err = run(["digest", "--token", "t"])
         self.assertEqual(code, 2)
         self.assertIn("HTTP 500", err)
