@@ -1,11 +1,11 @@
-# gh-inbox
+# gh-digest
 
 Collapses GitHub notifications into one daily digest from the terminal.
 Stdlib only (Python 3.10+, `urllib`), ASCII output that is safe on the
 Windows console.
 
 ```
-gh-inbox: 10 unread across 3 repos
+gh-digest: 10 unread across 3 repos
 
 acme/web-app  (4 unread)
   mention  (2)
@@ -39,7 +39,7 @@ with a short thread id (first 8 characters) and an age (`45m`, `3h`, `2d`).
 
 ## Setup: get a token
 
-`gh-inbox` reads a GitHub token from the `GITHUB_TOKEN` environment
+`gh-digest` reads a GitHub token from the `GITHUB_TOKEN` environment
 variable (or `--token`).
 
 1. On GitHub: **Settings → Developer settings → Personal access tokens →
@@ -66,41 +66,41 @@ Python 3.10 or newer, no third-party dependencies:
 
 ```bash
 pip install .          # or: pipx install .
-gh-inbox --help
+gh-digest --help
 ```
 
-Without installing you can run `python -m gh_inbox …` from the project
+Without installing you can run `python -m gh_digest …` from the project
 root.
 
 ## Examples
 
 ```bash
 # Daily digest: unread grouped by repository, then reason
-gh-inbox digest
+gh-digest digest
 
 # Machine output
-gh-inbox digest --json
+gh-digest digest --json
 
 # Only some repositories (repeatable)
-gh-inbox digest --repo acme/web-app --repo platform/api
+gh-digest digest --repo acme/web-app --repo platform/api
 
 # Only the last 6 hours
-gh-inbox digest --hours 6
+gh-digest digest --hours 6
 
 # Offline demo from a recorded API response (no token needed)
-gh-inbox digest --fixture tests/fixtures/notifications.json
+gh-digest digest --fixture tests/fixtures/notifications.json
 
 # See what would be marked read, without writing anything
-gh-inbox read --dry-run
-gh-inbox read --dry-run 4188420123 6302759922
+gh-digest read --dry-run
+gh-digest read --dry-run 4188420123 6302759922
 
 # Mark everything read (PUT /notifications), or specific threads
-gh-inbox read
-gh-inbox read 4188420123 6302759922
+gh-digest read
+gh-digest read 4188420123 6302759922
 
 # Print the thread URL, or open it in a browser
-gh-inbox open 41884201
-gh-inbox open 41884201 --launch
+gh-digest open 41884201
+gh-digest open 41884201 --launch
 ```
 
 `open` accepts the short ids shown in the digest (or the full thread id)
@@ -111,7 +111,7 @@ and resolves them against your notifications.
 Cron (weekday mornings):
 
 ```cron
-0 9 * * * cd /path/to/gh-inbox && GITHUB_TOKEN=ghp_... gh-inbox digest >> ~/gh-inbox.log 2>&1
+0 9 * * * cd /path/to/gh-digest && GITHUB_TOKEN=ghp_... gh-digest digest >> ~/gh-digest.log 2>&1
 ```
 
 GitHub Actions:
@@ -128,7 +128,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install .
-      - run: gh-inbox digest --json
+      - run: gh-digest digest --json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 ```
