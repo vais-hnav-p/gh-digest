@@ -1,0 +1,302 @@
+[
+  {
+    "id": "4188420123",
+    "unread": true,
+    "reason": "mention",
+    "updated_at": "2026-12-13T22:30:00Z",
+    "last_read_at": "2026-12-13T21:00:00Z",
+    "subject": {
+      "title": "Fix OAuth redirect loop on /login",
+      "url": "https://api.github.com/repos/acme/web-app/issues/512",
+      "latest_comment_url": "https://api.github.com/repos/acme/web-app/issues/comments/99887761",
+      "type": "Issue"
+    },
+    "repository": {
+      "id": 901234567,
+      "node_id": "R_kgDOA1b2c3",
+      "name": "web-app",
+      "full_name": "acme/web-app",
+      "private": false,
+      "html_url": "https://github.com/acme/web-app",
+      "url": "https://api.github.com/repos/acme/web-app",
+      "default_branch": "main"
+    },
+    "url": "https://api.github.com/notifications/threads/4188420123",
+    "subscription_url": "https://api.github.com/notifications/threads/4188420123/subscription"
+  },
+  {
+    "id": "4188435077",
+    "unread": true,
+    "reason": "mention",
+    "updated_at": "2026-12-13T20:00:00Z",
+    "last_read_at": "2026-12-13T18:30:00Z",
+    "subject": {
+      "title": "Release 1.4.0 checklist",
+      "url": "https://api.github.com/repos/acme/web-app/issues/509",
+      "latest_comment_url": "https://api.github.com/repos/acme/web-app/issues/comments/99887702",
+      "type": "Issue"
+    },
+    "repository": {
+      "id": 901234567,
+      "node_id": "R_kgDOA1b2c3",
+      "name": "web-app",
+      "full_name": "acme/web-app",
+      "private": false,
+      "html_url": "https://github.com/acme/web-app",
+      "url": "https://api.github.com/repos/acme/web-app",
+      "default_branch": "main"
+    },
+    "url": "https://api.github.com/notifications/threads/4188435077",
+    "subscription_url": "https://api.github.com/notifications/threads/4188435077/subscription"
+  },
+  {
+    "id": "4188449910",
+    "unread": true,
+    "reason": "review_requested",
+    "updated_at": "2026-12-12T23:00:00Z",
+    "last_read_at": "2026-12-12T20:00:00Z",
+    "subject": {
+      "title": "Add rate limiting to /v1/search",
+      "url": "https://api.github.com/repos/acme/web-app/pulls/501",
+      "latest_comment_url": "https://api.github.com/repos/acme/web-app/pulls/comments/77120334",
+      "type": "PullRequest"
+    },
+    "repository": {
+      "id": 901234567,
+      "node_id": "R_kgDOA1b2c3",
+      "name": "web-app",
+      "full_name": "acme/web-app",
+      "private": false,
+      "html_url": "https://github.com/acme/web-app",
+      "url": "https://api.github.com/repos/acme/web-app",
+      "default_branch": "main"
+    },
+    "url": "https://api.github.com/notifications/threads/4188449910",
+    "subscription_url": "https://api.github.com/notifications/threads/4188449910/subscription"
+  },
+  {
+    "id": "4188451264",
+    "unread": true,
+    "reason": "comment",
+    "updated_at": "2026-12-11T23:00:00Z",
+    "last_read_at": "2026-12-11T15:00:00Z",
+    "subject": {
+      "title": "Flaky test in CI since #482",
+      "url": "https://api.github.com/repos/acme/web-app/issues/482",
+      "latest_comment_url": "https://api.github.com/repos/acme/web-app/issues/comments/99811450",
+      "type": "Issue"
+    },
+    "repository": {
+      "id": 901234567,
+      "node_id": "R_kgDOA1b2c3",
+      "name": "web-app",
+      "full_name": "acme/web-app",
+      "private": false,
+      "html_url": "https://github.com/acme/web-app",
+      "url": "https://api.github.com/repos/acme/web-app",
+      "default_branch": "main"
+    },
+    "url": "https://api.github.com/notifications/threads/4188451264",
+    "subscription_url": "https://api.github.com/notifications/threads/4188451264/subscription"
+  },
+  {
+    "id": "5271109004",
+    "unread": true,
+    "reason": "review_requested",
+    "updated_at": "2026-12-13T18:00:00Z",
+    "last_read_at": "2026-12-13T12:00:00Z",
+    "subject": {
+      "title": "Deprecate legacy webhook fields",
+      "url": "https://api.github.com/repos/platform/api/pulls/1877",
+      "latest_comment_url": "https://api.github.com/repos/platform/api/pulls/comments/44019288",
+      "type": "PullRequest"
+    },
+    "repository": {
+      "id": 902345678,
+      "node_id": "R_kgDOA2c3d4",
+      "name": "api",
+      "full_name": "platform/api",
+      "private": true,
+      "html_url": "https://github.com/platform/api",
+      "url": "https://api.github.com/repos/platform/api",
+      "default_branch": "trunk"
+    },
+    "url": "https://api.github.com/notifications/threads/5271109004",
+    "subscription_url": "https://api.github.com/notifications/threads/5271109004/subscription"
+  },
+  {
+    "id": "5271117733",
+    "unread": true,
+    "reason": "assign",
+    "updated_at": "2026-12-13T17:00:00Z",
+    "last_read_at": "2026-12-13T09:00:00Z",
+    "subject": {
+      "title": "Handle 429 retries in sync worker",
+      "url": "https://api.github.com/repos/platform/api/issues/1861",
+      "latest_comment_url": "https://api.github.com/repos/platform/api/issues/comments/55120904",
+      "type": "Issue"
+    },
+    "repository": {
+      "id": 902345678,
+      "node_id": "R_kgDOA2c3d4",
+      "name": "api",
+      "full_name": "platform/api",
+      "private": true,
+      "html_url": "https://github.com/platform/api",
+      "url": "https://api.github.com/repos/platform/api",
+      "default_branch": "trunk"
+    },
+    "url": "https://api.github.com/notifications/threads/5271117733",
+    "subscription_url": "https://api.github.com/notifications/threads/5271117733/subscription"
+  },
+  {
+    "id": "5271124488",
+    "unread": true,
+    "reason": "comment",
+    "updated_at": "2026-12-11T23:00:00Z",
+    "last_read_at": "2026-12-11T10:00:00Z",
+    "subject": {
+      "title": "RFC: cursor-based pagination for list endpoints",
+      "url": "https://api.github.com/repos/platform/api/issues/1844",
+      "latest_comment_url": "https://api.github.com/repos/platform/api/issues/comments/55088127",
+      "type": "Issue"
+    },
+    "repository": {
+      "id": 902345678,
+      "node_id": "R_kgDOA2c3d4",
+      "name": "api",
+      "full_name": "platform/api",
+      "private": true,
+      "html_url": "https://github.com/platform/api",
+      "url": "https://api.github.com/repos/platform/api",
+      "default_branch": "trunk"
+    },
+    "url": "https://api.github.com/notifications/threads/5271124488",
+    "subscription_url": "https://api.github.com/notifications/threads/5271124488/subscription"
+  },
+  {
+    "id": "5271138091",
+    "unread": true,
+    "reason": "security_alert",
+    "updated_at": "2026-12-12T23:00:00Z",
+    "last_read_at": "2026-12-12T18:00:00Z",
+    "subject": {
+      "title": "High severity advisory: lodash prototype pollution",
+      "url": "https://api.github.com/repos/platform/api/dependency-alerts/88213",
+      "latest_comment_url": null,
+      "type": "RepositoryVulnerabilityAlert"
+    },
+    "repository": {
+      "id": 902345678,
+      "node_id": "R_kgDOA2c3d4",
+      "name": "api",
+      "full_name": "platform/api",
+      "private": true,
+      "html_url": "https://github.com/platform/api",
+      "url": "https://api.github.com/repos/platform/api",
+      "default_branch": "trunk"
+    },
+    "url": "https://api.github.com/notifications/threads/5271138091",
+    "subscription_url": "https://api.github.com/notifications/threads/5271138091/subscription"
+  },
+  {
+    "id": "6302744510",
+    "unread": true,
+    "reason": "mention",
+    "updated_at": "2026-12-13T19:00:00Z",
+    "last_read_at": "2026-12-13T14:00:00Z",
+    "subject": {
+      "title": "Update CLI install instructions for 0.9",
+      "url": "https://api.github.com/repos/docs/site/pulls/341",
+      "latest_comment_url": "https://api.github.com/repos/docs/site/pulls/comments/22914776",
+      "type": "PullRequest"
+    },
+    "repository": {
+      "id": 903456789,
+      "node_id": "R_kgDOA3d4e5",
+      "name": "site",
+      "full_name": "docs/site",
+      "private": false,
+      "html_url": "https://github.com/docs/site",
+      "url": "https://api.github.com/repos/docs/site",
+      "default_branch": "main"
+    },
+    "url": "https://api.github.com/notifications/threads/6302744510",
+    "subscription_url": "https://api.github.com/notifications/threads/6302744510/subscription"
+  },
+  {
+    "id": "6302759922",
+    "unread": true,
+    "reason": "comment",
+    "updated_at": "2026-12-13T22:15:00Z",
+    "last_read_at": "2026-12-13T21:45:00Z",
+    "subject": {
+      "title": "Broken link checker failed on main",
+      "url": "https://api.github.com/repos/docs/site/issues/338",
+      "latest_comment_url": "https://api.github.com/repos/docs/site/issues/comments/66102339",
+      "type": "Issue"
+    },
+    "repository": {
+      "id": 903456789,
+      "node_id": "R_kgDOA3d4e5",
+      "name": "site",
+      "full_name": "docs/site",
+      "private": false,
+      "html_url": "https://github.com/docs/site",
+      "url": "https://api.github.com/repos/docs/site",
+      "default_branch": "main"
+    },
+    "url": "https://api.github.com/notifications/threads/6302759922",
+    "subscription_url": "https://api.github.com/notifications/threads/6302759922/subscription"
+  },
+  {
+    "id": "4188462005",
+    "unread": false,
+    "reason": "mention",
+    "updated_at": "2026-12-04T23:00:00Z",
+    "last_read_at": "2026-12-05T09:00:00Z",
+    "subject": {
+      "title": "Migrate off the heroku-redis add-on",
+      "url": "https://api.github.com/repos/acme/web-app/issues/455",
+      "latest_comment_url": "https://api.github.com/repos/acme/web-app/issues/comments/98770011",
+      "type": "Issue"
+    },
+    "repository": {
+      "id": 901234567,
+      "node_id": "R_kgDOA1b2c3",
+      "name": "web-app",
+      "full_name": "acme/web-app",
+      "private": false,
+      "html_url": "https://github.com/acme/web-app",
+      "url": "https://api.github.com/repos/acme/web-app",
+      "default_branch": "main"
+    },
+    "url": "https://api.github.com/notifications/threads/4188462005",
+    "subscription_url": "https://api.github.com/notifications/threads/4188462005/subscription"
+  },
+  {
+    "id": "6302761140",
+    "unread": false,
+    "reason": "subscribed",
+    "updated_at": "2026-12-08T23:00:00Z",
+    "last_read_at": "2026-12-09T08:00:00Z",
+    "subject": {
+      "title": "Weekly docs build summary",
+      "url": "https://api.github.com/repos/docs/site/issues/330",
+      "latest_comment_url": "https://api.github.com/repos/docs/site/issues/comments/65904118",
+      "type": "Issue"
+    },
+    "repository": {
+      "id": 903456789,
+      "node_id": "R_kgDOA3d4e5",
+      "name": "site",
+      "full_name": "docs/site",
+      "private": false,
+      "html_url": "https://github.com/docs/site",
+      "url": "https://api.github.com/repos/docs/site",
+      "default_branch": "main"
+    },
+    "url": "https://api.github.com/notifications/threads/6302761140",
+    "subscription_url": "https://api.github.com/notifications/threads/6302761140/subscription"
+  }
+]
