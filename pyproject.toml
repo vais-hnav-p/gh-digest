@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gh-inbox"
+version = "0.1.0"
+description = "Collapse GitHub notifications into one daily digest from the terminal."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "vais-hnav-p" }]
+keywords = ["github", "notifications", "digest", "cli"]
+dependencies = []
+
+[project.scripts]
+gh-inbox = "gh_inbox.cli:main"
+
+[tool.setuptools]
+packages = ["gh_inbox"]
