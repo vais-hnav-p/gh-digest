@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime, timezone
 
-from gh_inbox.digest import format_age, parse_ts, short_id, subject_url
+from gh_digest.digest import format_age, parse_ts, short_id, subject_url
 
 NOW = datetime(2026, 12, 13, 23, 0, tzinfo=timezone.utc)
 
