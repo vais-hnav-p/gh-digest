@@ -3,7 +3,7 @@ import unittest
 import urllib.error
 from unittest import mock
 
-from gh_inbox.client import Client, GitHubError, NetworkError, NOTIFICATIONS_PATH
+from gh_digest.client import Client, GitHubError, NetworkError, NOTIFICATIONS_PATH
 
 
 class FakeResponse:
